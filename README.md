@@ -18,7 +18,7 @@ ai-fleet-limits tracks quota for AI agent subscriptions and comes with a method 
 
 ## Article and results
 
-Article: [ARTICLE LINK]
+Article (in Russian, an English version will follow): [docs/ru/article.md](docs/ru/article.md)
 
 Two weeks of measurements: a lower bound from one machine, executor plus controller subscriptions: about 98% of input tokens are re-reads of the project context (cache), model output is about 0.2%; the same work at API prices would cost about 34 times the two subscriptions (about 29 times all subscriptions).
 
