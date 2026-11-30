@@ -1,0 +1,37 @@
+{
+  "providers": {
+    "claude": {"adapter": "claude", "enabled": true},
+    "codex": {"adapter": "codex", "enabled": true},
+    "gemini": {"adapter": "gemini", "enabled": true, "windows": {"7d": {"trust_hint": false}}},
+    "ollama": {"adapter": "ollama", "enabled": true, "local_daemon": false},
+    "kimi": {"adapter": "kimi", "enabled": false,
+      "windows": {"7d": {"trust_hint": false}, "5h": {"rolling": true}}}
+  },
+  "workers": {},
+  "roles": {
+    "lead": {"effort": "xhigh", "controller": "controller", "workers": ["claude", "codex"]},
+    "executor": {"effort": "high", "controller": "controller", "workers": ["codex", "claude"]},
+    "controller": {"effort": "high", "controller": "lead", "workers": ["gemini", "claude"]},
+    "researcher": {"effort": "medium", "controller": "controller", "workers": ["claude", "gemini"]},
+    "bulk": {"effort": "low", "controller": "controller", "workers": ["ollama", "kimi"]}
+  },
+  "windows": {
+    "7d": {"weekly": true, "period_hours": 168},
+    "5h": {"period_hours": 5},
+    "session": {},
+    "billing": {}
+  },
+  "thresholds": {
+    "target_min": 0,
+    "target_max": 2,
+    "floor": 5,
+    "reset_jump": 3,
+    "pace_hours": 6,
+    "pace_min_hours": 1,
+    "max_age_hours": 3,
+    "alert_hours": 6,
+    "alert_leftover": 5,
+    "signals": [{"hours": 36, "leftover": 15}, {"hours": 24, "leftover": 10}]
+  },
+  "weights": {"base": 100, "rank_penalty": 10, "headroom": 0.3, "conserve_penalty": 40}
+}

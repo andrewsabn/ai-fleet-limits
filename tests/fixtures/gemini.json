@@ -1,0 +1,1 @@
+{"command":{"data":{"groups":[{"name":"Example One","buckets":[{"window":"weekly","remaining_fraction":0.17,"reset_time":"2030-01-07T14:00:00Z"}]},{"name":"Example Two","buckets":[{"window":"weekly","remaining_fraction":0.39,"reset_time":"2030-01-08T14:00:00Z"}]}]}}}

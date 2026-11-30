@@ -1,0 +1,31 @@
+$ python3 -m fleet_limits --plan
+
+claude 5h remaining=67.0% deadline=2030-01-07T11:00:00Z (reported) source=manual | available
+claude 7d remaining=11.0% deadline=2030-01-07T14:00:00Z (reported) actual=0.50pp/h needed=2.50pp/h forecast=9.00% source=manual | spend
+codex 7d remaining=83.0% deadline=2030-01-12T11:00:00Z (reported) actual=0.33pp/h needed=0.68pp/h forecast=42.67% source=manual | spend
+gemini 7d remaining=25.0% deadline=2030-01-07T13:00:00Z (history) actual=0.83pp/h needed=8.00pp/h forecast=22.50% source=manual | spend
+ollama 7d remaining=6.0% deadline=2030-01-07T18:00:00Z (reported) actual=2.00pp/h needed=0.62pp/h forecast=-10.00% source=manual | conserve
+kimi 7d remaining=73.0% source=manual | disabled
+
+$ python3 -m fleet_limits --wasted
+
+2029-12-31T13:00:00Z gemini 7d wasted 16.0% (jump)
+2030-01-05T11:00:00Z codex 7d wasted 24.0% (jump)
+
+$ python3 -m fleet_limits --alerts
+
+ALERT | claude 7d forecast=9.0% deadline=2030-01-07T14:00:00Z (4.0 h)
+ALERT | gemini 7d forecast=22.5% deadline=2030-01-07T13:00:00Z (3.0 h)
+WASTED | 2029-12-31T13:00:00Z gemini 7d wasted 16.0% (jump)
+WASTED | 2030-01-05T11:00:00Z codex 7d wasted 24.0% (jump)
+
+$ python3 -m fleet_limits --at 2030-01-06T12:00:00Z --alerts
+
+SIGNAL | claude 7d forecast=20.0% deadline=2030-01-07T14:00:00Z (26.0 h) | start loading
+SIGNAL | gemini 7d forecast=39.0% deadline=2030-01-07T13:00:00Z (25.0 h) | start loading
+
+$ python3 -m fleet_limits --pick executor --cost 2
+
+executor effort=high controller=controller
+codex score=112.80
+claude score=92.70
